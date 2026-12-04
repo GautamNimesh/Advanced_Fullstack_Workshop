@@ -40,7 +40,7 @@ body {
     color: #555555;
     text-align: center;
     padding: 16px;
-    fontsize: 14px;
+    font-size: 14px;
 }
 .btn {
     background: #2563eb;
@@ -81,6 +81,7 @@ td {
 }
 .form-group input[type="text"],
 .form-group input[type="email"],
+.form-group input[type="password"],
 .form-group input[type="date"],
 .form-group input[type="number"],
 .form-group select,

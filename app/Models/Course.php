@@ -21,5 +21,8 @@ return [
 'fee' => 'decimal:2',
 ];
 }
-
+public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+{
+    return $this->belongsTo(User::class);
+}
 }
