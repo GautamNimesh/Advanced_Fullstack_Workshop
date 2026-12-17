@@ -1,39 +1,53 @@
 <x-layouts.app title="Register">
-    <h1>Register</h1>
+    <div class="w-full max-w-md mx-auto py-8">
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+            <h1 class="text-2xl font-bold text-gray-900 text-center mb-6">
+                Register
+            </h1>
 
-    <form action="{{ route('register') }}" method="POST">
-        @csrf
+            <form
+                action="{{ route('register') }}"
+                method="POST"
+                class="space-y-4"
+            >
+                @csrf
 
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" name="name" id="name" value="{{ old('name') }}" required>
-            @error('name')
-                <p class="error">{{ $message }}</p>
-            @enderror
+                <x-form-input name="name" label="Full Name" required />
+                <x-form-input
+                    name="email"
+                    label="Email Address"
+                    type="email"
+                    required
+                />
+                <x-form-input
+                    name="password"
+                    label="Password"
+                    type="password"
+                    required
+                />
+                <x-form-input
+                    name="password_confirmation"
+                    label="Confirm Password"
+                    type="password"
+                    required
+                />
+
+                <button
+                    type="submit"
+                    class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-md cursor-pointer hover:bg-blue-700 transition"
+                >
+                    Create Account
+                </button>
+            </form>
+
+            <p class="mt-4 text-center text-sm text-gray-600">
+                Already have an account?
+                <a
+                    href="{{ route('login') }}"
+                    class="text-blue-600 hover:text-blue-800 font-medium"
+                    >Login</a
+                >
+            </p>
         </div>
-
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" name="email" id="email" value="{{ old('email') }}" required>
-            @error('email')
-                <p class="error">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" name="password" id="password" required>
-            @error('password')
-                <p class="error">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label for="password_confirmation">Confirm Password</label>
-            <input type="password" name="password_confirmation" id="password_confirmation" required>
-        </div>
-
-        <button type="submit" class="btn">Register</button>
-        <a href="{{ route('login') }}" style="margin-left: 10px;">Already have an account?</a>
-    </form>
+    </div>
 </x-layouts.app>
