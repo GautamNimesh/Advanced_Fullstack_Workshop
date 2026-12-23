@@ -89,11 +89,10 @@
 
     @push ("scripts")
         <script>
-            const studentSearchInput =
-                document.querySelector("#student-search");
-            const studentTableBody = document.querySelector(
-                "#student-table-body",
-            );
+            const studentsDataUrl = @json (route("students.data"));
+            const studentsBaseUrl = @json (url("students"));
+            const studentSearchInput = document.querySelector("#student-search");
+            const studentTableBody = document.querySelector("#student-table-body");
             const prevBtn = document.querySelector("#prev-btn");
             const nextBtn = document.querySelector("#next-btn");
             const pageInfo = document.querySelector("#page-info");
@@ -112,10 +111,10 @@
             function renderStudents(data) {
                 if (!data.students || data.students.length === 0) {
                     return `
-                    <tr>
-                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td>
-                    </tr>
-                `;
+                                            <tr>
+                                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td>
+                                            </tr>
+                                        `;
                 }
 
                 const csrfToken =
@@ -128,24 +127,24 @@
                 return data.students
                     .map(
                         (student, index) => `
-                <tr class="hover:bg-gray-50 transition">
-                    <td class="px-4 py-3 whitespace-nowrap text-gray-600">${startSn + index + 1}</td>
-                    <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">${escapeHtml(student.name)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(student.email)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(student.phone)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap">
-                        <div class="flex items-center gap-3">
-                            <a href="/students/${student.id}" class="text-blue-600 hover:text-blue-800 font-medium">View</a>
-                            <a href="/students/${student.id}/edit" class="text-indigo-600 hover:text-indigo-800 font-medium">Edit</a>
-                            <form action="/students/${student.id}" method="POST" class="inline" data-confirm-delete data-item-type="student">
-                                <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="inline-flex items-center justify-center px-3 py-1.5 bg-red-600 text-white text-xs sm:text-sm font-medium rounded-md cursor-pointer hover:bg-red-700 transition">Delete</button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            `,
+                                        <tr class="hover:bg-gray-50 transition">
+                                            <td class="px-4 py-3 whitespace-nowrap text-gray-600">${startSn + index + 1}</td>
+                                            <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">${escapeHtml(student.name)}</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(student.email)}</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(student.phone)}</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center gap-3">
+                                                    <a href="/students/${student.id}" class="text-blue-600 hover:text-blue-800 font-medium">View</a>
+                                                    <a href="/students/${student.id}/edit" class="text-indigo-600 hover:text-indigo-800 font-medium">Edit</a>
+                                                    <form action="/students/${student.id}" method="POST" class="inline" data-confirm-delete data-item-type="student">
+                                                        <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                        <button type="submit" class="inline-flex items-center justify-center px-3 py-1.5 bg-red-600 text-white text-xs sm:text-sm font-medium rounded-md cursor-pointer hover:bg-red-700 transition">Delete</button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `,
                     )
                     .join("");
             }
@@ -160,7 +159,7 @@
 
                 try {
                     const response = await fetch(
-                        `/students/data?${params.toString()}`,
+                        `${studentsDataUrl}?${params.toString()}`,
                         {
                             headers: {
                                 Accept: "application/json",
@@ -184,25 +183,21 @@
                     if (error.name === "AbortError") return;
                     console.error("Error loading students:", error);
                     studentTableBody.innerHTML = `
-                    <tr>
-                        <td colspan="5" class="px-4 py-6 text-center text-red-600">Something went wrong while loading students.</td>
-                    </tr>
-                `;
+                                            <tr>
+                                                <td colspan="5" class="px-4 py-6 text-center text-red-600">Something went wrong while loading students.</td>
+                                            </tr>
+                                        `;
                 }
             }
 
             studentSearchInput.addEventListener("input", function () {
                 clearTimeout(studentTimeout);
                 currentSearch = this.value;
-                studentTimeout = setTimeout(
-                    () => loadStudents(1, currentSearch),
-                    300,
-                );
+                studentTimeout = setTimeout(() => loadStudents(1, currentSearch), 300);
             });
 
             prevBtn.addEventListener("click", () => {
-                if (currentPage > 1)
-                    loadStudents(currentPage - 1, currentSearch);
+                if (currentPage > 1) loadStudents(currentPage - 1, currentSearch);
             });
 
             nextBtn.addEventListener("click", () => {
