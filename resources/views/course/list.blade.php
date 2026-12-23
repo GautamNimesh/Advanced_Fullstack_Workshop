@@ -143,6 +143,8 @@
 
     @push ("scripts")
         <script>
+            const coursesSearchUrl = @json (route("courses.search"));
+            const coursesBaseUrl = @json (url("courses"));
             const searchInput = document.querySelector("#course-search");
             const courseResults = document.querySelector("#course-results");
             let searchTimeout = null;
@@ -166,28 +168,28 @@
                 const sn = index + 1;
 
                 return `
-                <tr class="hover:bg-gray-50 transition">
-                    <td class="px-4 py-3 whitespace-nowrap text-gray-600">${sn}</td>
-                    <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">${escapeHtml(course.name)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(course.duration)} weeks</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-gray-600">${Number(course.fee).toFixed(2)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(course.difficulty)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap">
-                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full ${badgeClass}">${isActiveText}</span>
-                    </td>
-                    <td class="px-4 py-3 whitespace-nowrap">
-                        <div class="flex items-center gap-3">
-                            <a href="/courses/${course.id}" class="text-blue-600 hover:text-blue-800 font-medium">View</a>
-                            <a href="/courses/${course.id}/edit" class="text-indigo-600 hover:text-indigo-800 font-medium">Edit</a>
-                            <form action="/courses/${course.id}" method="POST" class="inline" data-confirm-delete data-item-type="course">
-                                <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="inline-flex items-center justify-center px-3 py-1.5 bg-red-600 text-white text-xs sm:text-sm font-medium rounded-md cursor-pointer hover:bg-red-700 transition">Delete</button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            `;
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="px-4 py-3 whitespace-nowrap text-gray-600">${sn}</td>
+                                <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">${escapeHtml(course.name)}</td>
+                                <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(course.duration)} weeks</td>
+                                <td class="px-4 py-3 whitespace-nowrap text-gray-600">${Number(course.fee).toFixed(2)}</td>
+                                <td class="px-4 py-3 whitespace-nowrap text-gray-600">${escapeHtml(course.difficulty)}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                    <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full ${badgeClass}">${isActiveText}</span>
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <a href="${coursesBaseUrl}/${course.id}" class="text-blue-600 hover:text-blue-800 font-medium">View</a>
+                                        <a href="${coursesBaseUrl}/${course.id}/edit" class="text-indigo-600 hover:text-indigo-800 font-medium">Edit</a>
+                                        <form action="${coursesBaseUrl}/${course.id}    " method="POST" class="inline" data-confirm-delete data-item-type="course">
+                                            <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
+                                            <input type="hidden" name="_method" value="DELETE">
+                                            <button type="submit" class="inline-flex items-center justify-center px-3 py-1.5 bg-red-600 text-white text-xs sm:text-sm font-medium rounded-md cursor-pointer hover:bg-red-700 transition">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
             }
 
             async function searchCourses(search) {
@@ -200,7 +202,7 @@
 
                 try {
                     const response = await fetch(
-                        `/courses/search?${params.toString()}`,
+                        `${coursesSearchUrl}?${params.toString()}`,
                         {
                             headers: {
                                 Accept: "application/json",
@@ -218,10 +220,10 @@
 
                     if (courses.length === 0) {
                         courseResults.innerHTML = `
-                        <tr>
-                            <td colspan="7" class="px-4 py-6 text-center text-gray-500">No courses found.</td>
-                        </tr>
-                    `;
+                                    <tr>
+                                        <td colspan="7" class="px-4 py-6 text-center text-gray-500">No courses found.</td>
+                                    </tr>
+                                `;
                         return;
                     }
 
@@ -232,10 +234,10 @@
                     if (error.name === "AbortError") return;
                     console.error("Error searching courses:", error);
                     courseResults.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="px-4 py-6 text-center text-red-600">Something went wrong while searching courses.</td>
-                    </tr>
-                `;
+                                <tr>
+                                    <td colspan="7" class="px-4 py-6 text-center text-red-600">Something went wrong while searching courses.</td>
+                                </tr>
+                            `;
                 }
             }
 
